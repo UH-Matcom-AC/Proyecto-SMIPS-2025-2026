@@ -62,7 +62,7 @@ class TestCase:
             self.result = output[:r].strip()
             s = output.find("Hz (")
             e = output.find(" ticks", s)
-            self.speed = output[s + 4 : e]
+            self.speed = int(output[s + 4 : e])
 
             self.failed = self.result != self.expected_result or (
                 self.expected_speed != None and self.speed > self.expected_speed
@@ -209,7 +209,7 @@ class TestSuite:
 
     def run_test(self, test_name: str) -> None:
         for test in self.test:
-            if test.name == test_name:
+            if test.test_name == test_name:
                 test.run("logisim", self.circ, self.template)
                 self.failed |= test.failed
                 test.print()
