@@ -43,15 +43,24 @@ El proyecto también incluye un conjunto de scripts en Python que permitirán re
 Para poder ejecutar estos tests automáticos es necesario contar con los siguientes requisitos:
 
 * Sistema Operativo Unix
-* Python 3 instalado y accesible desde el comando `python3`
-* Logisim instalado y accesible desde el comando `logisim`
+    * Python 3 instalado y accesible desde el comando `python3`
+    * Logisim instalado y accesible desde el comando `logisim`
+* Sistema Operativo Windows
+    * Python 3 instalado y accesible desde el comando `py`
+    * Logisim instalado
 
 ### Pasos para ejecución
 
-Una vez cumplidos los requisitos necesarios los tests pueden ser ejecutados mediante el siguiente comando:
+Una vez cumplidos los requisitos necesarios los tests pueden ser ejecutados mediante el siguiente comando en Unix:
 
 ```bash
 ./test.py tests s-mips.circ -o ./tests-out -t s-mips-template.circ
+```
+
+o en Windows (cambie en el ejemplo el directorio donde tenga el ejecutable de Logisim):
+
+```bash
+./test.py tests s-mips.circ -o ./tests-out -t s-mips-template.circ -p py -l C:/logisim.exe
 ```
 
 Este script dado un directorio escanea todos los ficheros `.asm` recursivamente dentro de dicho directorio y subdirectorios ensamblando el código de cada uno y generando los test correspondientes. Se espera encontrar dentro del fichero .asm una línea con un comentario de la siguiente forma:
