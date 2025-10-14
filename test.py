@@ -125,12 +125,14 @@ class TestCase:
 
 
 class TestSuite:
-    def __init__(self, dir: str, base_dir: str, circ: str, template: str):
+    def __init__(self, dir: str, base_dir: str, circ: str, template: str, logisim: str, python: str):
         self.base_dir = base_dir
         self.circ = circ
         self.path = dir
         self.test: list[TestCase] = []
         self.template = template
+        self.logisim = logisim
+        self.python = python
         for file, path in self.searchAsmFiles():
             self.compile(file, path)
             expected = self.extractExpectedResult(path)
@@ -165,7 +167,7 @@ class TestSuite:
         except FileExistsError as e:
             print_verbose(verbose_level_all, "Directorio existente: ", base_dir)
         print_verbose(verbose_level_all, "Compilando: ", path)
-        status = os.system(f"python3 assembler.py {path} -o {base_dir}")
+        status = os.system(f"{self.python} assembler.py {path} -o {base_dir}")
         if status != 0:
             print("Error al compilar: ", path)
 
@@ -203,14 +205,14 @@ class TestSuite:
 
     def run_all(self) -> None:
         for test in self.test:
-            test.run("logisim", self.circ, self.template)
+            test.run(self.logisim, self.circ, self.template)
             self.failed |= test.failed
             test.print()
 
     def run_test(self, test_name: str) -> None:
         for test in self.test:
             if test.test_name == test_name:
-                test.run("logisim", self.circ, self.template)
+                test.run(self.logisim, self.circ, self.template)
                 self.failed |= test.failed
                 test.print()
 
@@ -243,6 +245,22 @@ if __name__ == "__main__":
         default=0,
         help="Verbose debug mode",
     )
+    parser.add_option(
+        "-l",
+        "--logisim",
+        dest="logisim",
+        type="string",
+        default="logisim",
+        help="The logisim program or path to run tests",
+    )
+    parser.add_option(
+        "-p",
+        "--python",
+        dest="python",
+        type="string",
+        default="python3",
+        help="The python program or path to compile tests",
+    )
     options, args = parser.parse_args()
     if len(args) != 2:
         parser.error("Incorrect command line arguments")
@@ -252,6 +270,8 @@ if __name__ == "__main__":
 
     output_folder: str = options.output_folder
     template: str = options.template
+    logisim: str = options.logisim
+    python: str = options.python
     input_dir: str = args[0]
     circ: str = args[1]
 
@@ -264,7 +284,7 @@ if __name__ == "__main__":
         print("El archivo de template no existe")
         exit(1)
 
-    test_suite = TestSuite(input_dir, output_folder, circ, template)
+    test_suite = TestSuite(input_dir, output_folder, circ, template, logisim, python)
     test_suite.run_all()
     if test_suite.failed:
         exit(1)
