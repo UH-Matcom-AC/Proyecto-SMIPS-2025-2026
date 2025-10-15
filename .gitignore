@@ -1,2 +1,4 @@
+launch.json
 settings.json
-test_out/
+Bank*
+tests_out/
