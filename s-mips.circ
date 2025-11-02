@@ -2586,4 +2586,10 @@
       <a name="width" val="32"/>
     </comp>
   </circuit>
+  <circuit name="---DataPath---">
+    <a name="circuit" val="---DataPath---"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="SansSerif plain 12"/>
+  </circuit>
 </project>
