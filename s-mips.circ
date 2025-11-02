@@ -9787,6 +9787,65 @@
       <a name="labelloc" val="east"/>
     </comp>
   </circuit>
+  <circuit name="ProgramCounter">
+    <a name="circuit" val="ProgramCounter"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="SansSerif plain 12"/>
+    <appear>
+      <polyline fill="none" points="70,110 60,95" stroke="#000000" stroke-width="2"/>
+      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="79" y="104">C</text>
+      <text font-family="SansSerif" font-size="16" font-weight="bold" text-anchor="middle" x="69" y="76">PC</text>
+      <polyline fill="none" points="50,110 60,95" stroke="#000000" stroke-width="2"/>
+      <rect fill="none" height="80" stroke="#000000" stroke-width="2" width="80" x="30" y="30"/>
+      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="44" y="55">Out</text>
+      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="38" y="94">E</text>
+      <text font-family="SansSerif" font-size="12" text-anchor="middle" x="38" y="74">In</text>
+      <circ-port height="8" pin="120,140" width="8" x="26" y="86"/>
+      <circ-port height="8" pin="120,180" width="8" x="56" y="106"/>
+      <circ-port height="8" pin="120,220" width="8" x="76" y="106"/>
+      <circ-port height="8" pin="120,70" width="8" x="26" y="66"/>
+      <circ-port height="10" pin="240,70" width="10" x="25" y="45"/>
+      <circ-anchor facing="east" height="6" width="6" x="67" y="47"/>
+    </appear>
+    <wire from="(190,90)" to="(190,220)"/>
+    <wire from="(160,80)" to="(170,80)"/>
+    <wire from="(120,180)" to="(180,180)"/>
+    <wire from="(180,90)" to="(180,180)"/>
+    <wire from="(120,140)" to="(160,140)"/>
+    <wire from="(200,70)" to="(240,70)"/>
+    <wire from="(120,220)" to="(190,220)"/>
+    <wire from="(160,80)" to="(160,140)"/>
+    <wire from="(120,70)" to="(170,70)"/>
+    <comp lib="0" loc="(120,180)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="clk"/>
+    </comp>
+    <comp lib="0" loc="(120,70)" name="Pin">
+      <a name="width" val="32"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="Input"/>
+    </comp>
+    <comp lib="0" loc="(240,70)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="width" val="32"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="Output"/>
+    </comp>
+    <comp lib="0" loc="(120,220)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="clr"/>
+    </comp>
+    <comp lib="4" loc="(200,70)" name="Register">
+      <a name="width" val="32"/>
+      <a name="label" val="PC"/>
+    </comp>
+    <comp lib="0" loc="(120,140)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="E"/>
+    </comp>
+  </circuit>
   <circuit name="HiLo">
     <a name="circuit" val="HiLo"/>
     <a name="clabel" val=""/>
