@@ -1,4 +1,9 @@
 launch.json
 settings.json
+
+*.xlsx
 Bank*
+
+__pycache__/
+bck/
 tests_out/
